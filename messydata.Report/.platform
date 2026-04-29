@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "messydata"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d5970d63-be04-4762-a4dc-89de7d5bd75c"
+  }
+}

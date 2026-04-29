@@ -1,0 +1,82 @@
+table sales_data_messy
+	lineageTag: e8ddb7cd-b982-4bcb-9d29-6b607e561523
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 88270387-d5a5-477d-9adb-9a4e8cb63017
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: da94e7b8-b22b-4fad-9f89-d5eafe7b00a6
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Rep'
+		dataType: string
+		lineageTag: 387867e8-8407-40e5-926d-f15231dab0e1
+		summarizeBy: none
+		sourceColumn: Sales Rep
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Category'
+		dataType: string
+		lineageTag: 6f1f42ba-9b5d-4fea-b156-93fe37e61d74
+		summarizeBy: none
+		sourceColumn: Product Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 79f5c678-92c4-4e04-aa38-dd7220b4ce9f
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Value
+		dataType: double
+		lineageTag: 6422bd65-c90a-4389-a51e-87ce64113483
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition sales_data_messy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\rebecca.stewart\Downloads\sales_data_messy.csv"),[Delimiter=",", Columns=12, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type text}, {"Column9", type text}, {"Column10", type text}, {"Column11", type text}, {"Column12", type text}}),
+				    #"Removed Top Rows" = Table.Skip(#"Changed Type",2),
+				    #"Removed Bottom Rows" = Table.RemoveLastN(#"Removed Top Rows",2),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Bottom Rows", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Region", type text}, {"Sales Rep", type text}, {"Jan-24", type text}, {"Feb-24", type text}, {"Mar-24", type text}, {"Apr-24", type text}, {"May-24", type text}, {"Jun-24", Int64.Type}, {"Product Category", type text}, {"Customer ID", type text}, {"Notes", type text}, {"", type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(Table.TransformColumnTypes(#"Changed Type1", {{"Jun-24", type text}}, "en-GB"),{{"Region", Text.Trim, type text}, {"Sales Rep", Text.Trim, type text}, {"Jan-24", Text.Trim, type text}, {"Feb-24", Text.Trim, type text}, {"Mar-24", Text.Trim, type text}, {"Apr-24", Text.Trim, type text}, {"May-24", Text.Trim, type text}, {"Jun-24", Text.Trim, type text}, {"Product Category", Text.Trim, type text}, {"Customer ID", Text.Trim, type text}, {"Notes", Text.Trim, type text}, {"", Text.Trim, type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Trimmed Text",{""}),
+				    #"Unpivoted Columns" = Table.UnpivotOtherColumns(#"Removed Columns", {"Region", "Sales Rep", "Product Category", "Customer ID", "Notes"}, "Attribute", "Value"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Unpivoted Columns",{{"Attribute", "Month"}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Renamed Columns",{{"Month", type date}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type2","NULL","",Replacer.ReplaceText,{"Value"}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Replaced Value",{"Notes"}),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Removed Columns1",{{"Value", type number}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Changed Type3",{"Customer ID", "Region", "Sales Rep", "Product Category", "Month", "Value"})
+				in
+				    #"Reordered Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
