@@ -8,11 +8,12 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["sales_data_messy"]
+annotation PBI_QueryOrder = ["sales_data_messy","Dim_Customers_Messy"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table sales_data_messy
+ref table Dim_Customers_Messy
 
 ref cultureInfo en-GB
 

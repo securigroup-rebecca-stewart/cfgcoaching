@@ -1,0 +1,48 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 36
+          },
+          "nodeIndex": "sales_data_messy",
+          "nodeLineageTag": "e8ddb7cd-b982-4bcb-9d29-6b607e561523",
+          "size": {
+            "height": 308,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 450,
+            "y": 15
+          },
+          "nodeIndex": "Dim_Customers_Messy",
+          "nodeLineageTag": "629b0173-ca23-47b6-8dab-fd3b0793f5bb",
+          "size": {
+            "height": 306,
+            "width": 234
+          },
+          "zIndex": 2
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

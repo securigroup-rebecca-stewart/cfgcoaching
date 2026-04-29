@@ -1,0 +1,4 @@
+relationship AutoDetected_c8a249e2-969a-4080-81ff-57f7623a2c05
+	fromColumn: sales_data_messy.'Customer ID'
+	toColumn: Dim_Customers_Messy.CustomerID
+

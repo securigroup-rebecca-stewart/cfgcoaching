@@ -1,0 +1,93 @@
+table Dim_Customers_Messy
+	lineageTag: 629b0173-ca23-47b6-8dab-fd3b0793f5bb
+
+	column CustomerID
+		dataType: string
+		lineageTag: 870bc7c7-d478-445b-9f06-8a97fe929c30
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 92d00700-e47f-4d7e-a378-8a40ef2a72e1
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Account Tier'
+		dataType: string
+		lineageTag: 49ba7610-0c90-4c62-b638-bbeeac6e27ce
+		summarizeBy: none
+		sourceColumn: Account Tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Joined Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bd4cdd0b-9bb3-42cd-83c6-2d9d884aebe3
+		summarizeBy: none
+		sourceColumn: Joined Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Annual Revenue'
+		dataType: int64
+		formatString: 0
+		lineageTag: cb7af044-75a8-4487-9d70-49bfed11e629
+		summarizeBy: none
+		sourceColumn: Annual Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contact Email'
+		dataType: string
+		lineageTag: 6d18569d-720a-4a30-b41d-706a345b2260
+		summarizeBy: none
+		sourceColumn: Contact Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phone Number'
+		dataType: string
+		lineageTag: 686734de-74f4-43d8-aaab-b900d6206f2d
+		summarizeBy: none
+		sourceColumn: Phone Number
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Customers_Messy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\rebecca.stewart\Downloads\Dim_Customers_Messy.csv"),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type text}, {"Column9", type text}, {"Column10", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerID", type text}, {"Customer Name", type text}, {"Region", type text}, {"Sales Rep", type text}, {"Account Tier", type text}, {"Joined Date", type text}, {"Annual Revenue", type text}, {"Contact Email", type text}, {"Phone Number", type text}, {"Notes", type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type1","N/A","",Replacer.ReplaceText,{"Customer Name"}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Replaced Value",{{"CustomerID", Text.Trim, type text}, {"Customer Name", Text.Trim, type text}, {"Region", Text.Trim, type text}, {"Sales Rep", Text.Trim, type text}, {"Account Tier", Text.Trim, type text}, {"Joined Date", Text.Trim, type text}, {"Annual Revenue", Text.Trim, type text}, {"Contact Email", Text.Trim, type text}, {"Phone Number", Text.Trim, type text}, {"Notes", Text.Trim, type text}}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Trimmed Text","Eest","East",Replacer.ReplaceText,{"Region"}),
+				    #"Lowercased Text" = Table.TransformColumns(#"Replaced Value1",{{"Region", Text.Lower, type text}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Lowercased Text",{{"Account Tier", Text.Proper, type text}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Capitalized Each Word",{{"Joined Date", type date}}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Changed Type2","N/A","",Replacer.ReplaceText,{"Annual Revenue"}),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Replaced Value2",{{"Annual Revenue", Int64.Type}}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Changed Type3","n/a","",Replacer.ReplaceText,{"Contact Email", "Phone Number"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","-","",Replacer.ReplaceText,{"Phone Number"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Replaced Value4",{"Notes"}),
+				    #"Capitalized Each Word1" = Table.TransformColumns(#"Removed Columns",{{"Customer Name", Text.Proper, type text}, {"Region", Text.Proper, type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Capitalized Each Word1", {"Customer Name"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Duplicates", each ([CustomerID] <> "CUST-009")),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Filtered Rows",{"Region", "Sales Rep"})
+				in
+				    #"Removed Columns1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
