@@ -1,6 +1,24 @@
 table Dim_Customers_Messy
 	lineageTag: 629b0173-ca23-47b6-8dab-fd3b0793f5bb
 
+	measure averagesales = CALCULATE(AVERAGE(sales_data_messy[Value]),sales_data_messy[Sales Rep]="Sarah Johnson")
+		lineageTag: 4d57910d-9b46-4c0b-96dc-fbbcc790fcf1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure maxsalesNorth = CALCULATE(MAX(sales_data_messy[Value]), sales_data_messy[Region]="North")
+		lineageTag: c66a685b-7605-4fd6-a24e-ac2ecfb18b43
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure revenue100count = CALCULATE(COUNT(sales_data_messy[Value]), Dim_Customers_Messy[Annual Revenue]>100000)
+		formatString: 0
+		lineageTag: b3df0247-c7c0-4833-95d3-8d908624da8c
+
+	measure datediff = DATEDIFF(MIN(sales_data_messy[Month]),MAX(sales_data_messy[Month]), DAY)
+		formatString: 0
+		lineageTag: 39042520-55a2-450c-8c60-8444247bd87a
+
 	column CustomerID
 		dataType: string
 		lineageTag: 870bc7c7-d478-445b-9f06-8a97fe929c30

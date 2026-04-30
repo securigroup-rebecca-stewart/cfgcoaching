@@ -1,6 +1,11 @@
 table sales_data_messy
 	lineageTag: e8ddb7cd-b982-4bcb-9d29-6b607e561523
 
+	measure totalsales = SUM(sales_data_messy[Value])
+		lineageTag: 48b4667b-f027-4cb2-bb9e-3ea4ab4a8f82
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column 'Customer ID'
 		dataType: string
 		lineageTag: 88270387-d5a5-477d-9adb-9a4e8cb63017

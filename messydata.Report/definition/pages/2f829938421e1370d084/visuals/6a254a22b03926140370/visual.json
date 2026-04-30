@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "6a254a22b03926140370",
+  "position": {
+    "x": 918,
+    "y": 368,
+    "z": 6,
+    "height": 320,
+    "width": 224,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Customers_Messy"
+                    }
+                  },
+                  "Property": "datediff"
+                }
+              },
+              "queryRef": "Dim_Customers_Messy.datediff",
+              "nativeQueryRef": "datediff"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dim_Customers_Messy"
+                  }
+                },
+                "Property": "datediff"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b837d077aeaa4507671d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Customers_Messy"
+              }
+            },
+            "Property": "datediff"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
